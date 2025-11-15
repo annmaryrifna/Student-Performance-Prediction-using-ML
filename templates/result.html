@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .card {
+            background: #fff;
+            width: 450px;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            color: #003366;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 22px;
+            color: #007bff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 16px;
+            background: #e9f5ff;
+            color: #004085;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .back {
+            text-decoration: none;
+            background: #007bff;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        a:hover {
+            background: #0056b3;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+         /* Navbar */
+        .navbar {
+            background: rgba(0, 51, 102, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+             padding: 5px 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+
+        }
+
+        .navbar h1 {
+            font-size: 20px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px; /* controls spacing between links */
+    margin: 0;
+    padding: 0;
+}
+
+        .navbar ul li {
+            display: inline;
+        }
+
+        .navbar ul li a {
+    color: #aee1fb;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+    margin-right: 20px; /* reduced from 100px */
+}
+        .navbar ul li a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+     <div class="navbar">
+        <h1>Student Performance Prediction and Analysis</h1>
+        <ul>
+            <li><a href="/">Home</a></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h1>🎓 Predicted Student Performance</h1>
+        <p class="score">Predicted Final Score (G3): <b>{{ g3 }}</b></p>
+        <p class="status">
+            {% if status == 'Fail' %}
+                <span style="color:red;">Status: {{ status }}</span>
+            {% else %}
+                <span style="color:green;">Status: {{ status }}</span>
+            {% endif %}
+        </p>
+
+        <!-- Motivational / Improvement Message -->
+        <div class="message">
+            {% if g3|float < 6 %}
+                🌱 Don’t lose hope! Every expert was once a beginner.  
+                Focus on understanding your weak areas, revise regularly, and seek help when needed.  
+                You can rise higher with consistent effort! 💪
+            {% elif g3|float < 12 %}
+                🚀 You’re on the right path! You’ve got potential, just need more consistency.  
+                Improve your study habits, manage time better, and stay curious — success will follow soon! ✨
+            {% elif g3|float < 15 %}
+                🌼 Nice job! You’re doing well. Strengthen your concepts and aim for excellence.  
+                A little more dedication can take you to the top! 🌟
+            {% else %}
+                🏆 Excellent work! You’re performing great. Keep up your focus and continue challenging yourself.  
+                Try helping peers and exploring new learning opportunities to grow even further! 🎯
+            {% endif %}
+        </div>
+
+        <a class="back" href="/">⬅ Go Back to Home</a>
+    </div>
+</body>
+</html>

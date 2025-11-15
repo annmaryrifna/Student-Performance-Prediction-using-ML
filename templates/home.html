@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Prediction and Analysis</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            height: 100%;
+            background: url("{{ url_for('static', filename='images/student_background.jpg') }}") no-repeat center center fixed;
+
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0, 51, 102, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+             padding: 15px 15px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+
+        }
+
+        .navbar h1 {
+            font-size: 20px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px; /* controls spacing between links */
+    margin: 0;
+    padding: 0;
+}
+
+        .navbar ul li {
+            display: inline;
+        }
+
+        .navbar ul li a {
+    color: #aee1fb;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+    margin-right: 20px; /* reduced from 100px */
+}
+
+
+        .navbar ul li a:hover {
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.6), rgba(0, 51, 102, 0.6)),
+                        url('./templates/student_background.jpg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #dceefb;
+            margin-bottom: 30px;
+            width: 60%;
+        }
+
+        .hero .btn {
+            background: #2196F3;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .hero .btn:hover {
+            background: #1976D2;
+        }
+
+        footer {
+            background: #002b5c;
+            padding: 15px;
+            text-align: center;
+            color: #d1e7ff;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+            }
+            .hero p {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Student Performance Prediction and Analysis</h1>
+        <ul>
+            <li><a href="/">Home</a></li>
+<li><a href="{{ url_for('predict_form') }}">Predict</a></li>
+        </ul>
+    </div>
+
+    <div class="hero">
+        <h2>Predicting Student Success Through AI</h2>
+        <p>Using machine learning to improve educational outcomes and provide personalized learning pathways.</p>
+       
+    </div>
+
+    <footer>
+        © 2025 Student Performance Predictor | Built with 💙 Flask & AI
+    </footer>
+</body>
+</html>
