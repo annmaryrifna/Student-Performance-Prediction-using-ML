@@ -6,8 +6,8 @@ import pandas as pd
 app = Flask(__name__)
 
 # Load saved models
-reg_model = joblib.load("ml_model2/regression_model.pkl")
-clf_model = joblib.load("ml_model2/classification_model.pkl")
+reg_model = joblib.load("ml_model/regression_model.pkl")
+clf_model = joblib.load("ml_model/classification_model.pkl")
 
 # Define preprocessing function (same mapping used in training)
 def preprocess_input(data):
