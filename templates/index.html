@@ -5,19 +5,24 @@
     <title>Student Performance Predictor</title>
     <style>
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #4facfe, #00f2fe);      margin: 0;
-      padding: 0;
-    }
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(  rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url("{{ url_for('static', filename='images/bd3.jpg') }}")  no-repeat center center fixed;
+  background-size: cover;
+}
+
 
     .container {
     width: 70%;
-    margin: 120px auto 40px auto; /* top margin = 120px to move below navbar */
-    background: #fff;
+    margin: 120px auto 40px auto;
+    background: rgba(255, 255, 255, 0.85);  
     border-radius: 20px;
     padding: 40px 60px;
-    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(4px); 
+    -webkit-backdrop-filter: blur(4px);
 }
+
 
 
     h2 {
@@ -118,15 +123,16 @@
     button:hover {
       background-color:  #002b5c;;
     }
-     /* Navbar */
+     
         .navbar {
-            background: rgba(0, 51, 102, 0.9);
+            background:rgba(3, 32, 54, 0.9);
             display: flex;
             justify-content: space-between;
             align-items: center;
              padding: 5px 15px;
             position: fixed;
             width: 100%;
+            height: 10%;
             top: 0;
             z-index: 10;
 
@@ -141,7 +147,7 @@
         .navbar ul {
     list-style: none;
     display: flex;
-    gap: 20px; /* controls spacing between links */
+    gap: 20px; 
     margin: 0;
     padding: 0;
 }
@@ -156,18 +162,38 @@
     font-weight: 500;
     font-size: 16px;
     transition: color 0.3s ease;
-    margin-right: 20px; /* reduced from 100px */
+    margin-right: 20px; 
 }
 
 
         .navbar ul li a:hover {
             color: #fff;
         }
+.slider-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+}
+        .tooltip {
+    position: absolute;
+    top: -35px;
+    left: 0;
+    background: #002b5c;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    opacity: 0;          
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
   </style>
 </head>
 <body>
      <div class="navbar">
-        <h1>Student Performance Prediction and Analysis</h1>
+        <h1>MyScorePath</h1>
         <ul>
             <li><a href="/">Home</a></li>
         </ul>
@@ -199,7 +225,7 @@
                 </select>
             </div>
 
-            <!-- Famsize -->
+    
             <div>
                 <label>Family Size:</label>
                 <select name="famsize" required>
@@ -209,7 +235,7 @@
                 </select>
             </div>
 
-            <!-- Parental Status -->
+            
             <div>
                 <label>Parent Status (Living together?):</label>
                 <select name="Pstatus" required>
@@ -219,7 +245,7 @@
                 </select>
             </div>
 
-            <!-- Education -->
+            
             <div>
                 <label>Mother’s Education (0–4):</label>
                 <input type="number" name="Medu" min="0" max="4" required>
@@ -229,7 +255,7 @@
                 <input type="number" name="Fedu" min="0" max="4" required>
             </div>
 
-            <!-- Jobs -->
+        
             <div>
                 <label>Mother’s Job:</label>
                 <select name="Mjob">
@@ -254,7 +280,7 @@
                 </select>
             </div>
 
-            <!-- Reason -->
+        
             <div>
                 <label>Reason for choosing school:</label>
                 <select name="reason">
@@ -266,7 +292,7 @@
                 </select>
             </div>
 
-            <!-- Guardian -->
+        
             <div>
                 <label>Guardian:</label>
                 <select name="guardian">
@@ -277,21 +303,35 @@
                 </select>
             </div>
 
-            <!-- Numeric Inputs -->
-            <div>
-                <label>Travel Time (1–4):</label>
-                <input type="number" name="traveltime" min="1" max="4" required>
-            </div>
-            <div>
-                <label>Study Time (1–4):</label>
-                <input type="number" name="studytime" min="1" max="4" required>
-            </div>
+
+           <div>
+    <label>Travel Time (Home → School):</label>
+    <select name="traveltime" required>
+        <option value="" disabled selected>-- Select Travel Time --</option>
+        <option value="1">Less than 15 minutes</option>
+        <option value="2">15 to 30 minutes</option>
+        <option value="3">30 minutes to 1 hour</option>
+        <option value="4">More than 1 hour</option>
+    </select>
+</div>
+
+           <div>
+    <label>Weekly Study Time:</label>
+    <select name="studytime" required>
+        <option value="" disabled selected>-- Select Study Time --</option>
+        <option value="1">Less than 2 hours</option>
+        <option value="2">2 to 5 hours</option>
+        <option value="3">5 to 10 hours</option>
+        <option value="4">More than 10 hours</option>
+    </select>
+</div>
+
             <div>
                 <label>Failures (0–4):</label>
                 <input type="number" name="failures" min="0" max="4" required>
             </div>
 
-            <!-- Binary Features -->
+            
             {% for field, label in {
     'schoolsup': 'Extra educational support',
     'famsup': 'Family educational support',
@@ -312,22 +352,104 @@
             </div>
             {% endfor %}
 
-            <!-- Social & Academic Inputs -->
-             <div><label>Quality of Family Relationships (1–5):</label><input type="range" name="famrel" min="1" max="5" step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>Free Time After School(1–5):</label><input type="range" name="freetime" min="1" max="5"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>Going Out (1–5):</label><input type="range" name="goout" min="1" max="5"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>Daily Alcohol (1–5):</label><input type="range" name="Dalc" min="1" max="5"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>Weekend Alcohol (1–5):</label><input type="range" name="Walc" min="1" max="5"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>Current health status (1–5):</label><input type="range" name="health" min="1" max="5"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>Number of school absences:</label><input type="range" name="absences" min="0"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>G1 (1–20):</label><input type="range" name="G1" min="0" max="20"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
-            <div><label>G2 (1–20):</label><input type="range" name="G2" min="0" max="20"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
+            
+            <div class="slider-wrapper">
+    <label>Quality of Family Relationships (1–5):</label>
+    <div class="tooltip" id="famrel-tooltip">3 - Average</div>
+    <input type="range" name="famrel" id="famrel" min="1" max="5" step="1" value="3"
+        oninput="showTooltip('famrel'); updateSliderTooltip(this, 'famrel')"
+        onmousedown="showTooltip('famrel')" ontouchstart="showTooltip('famrel')"
+        onmouseup="hideTooltip('famrel')" ontouchend="hideTooltip('famrel')">
+</div>
 
-            <!-- Submit -->
+<div class="slider-wrapper">
+    <label>Free Time After School (1–5):</label>
+    <div class="tooltip" id="freetime-tooltip">3 - Moderate</div>
+    <input type="range" name="freetime" id="freetime" min="1" max="5" step="1" value="3"
+        oninput="showTooltip('freetime'); updateSliderTooltip(this, 'freetime')"
+        onmousedown="showTooltip('freetime')" ontouchstart="showTooltip('freetime')"
+        onmouseup="hideTooltip('freetime')" ontouchend="hideTooltip('freetime')">
+</div>
+
+<div class="slider-wrapper">
+    <label>Going Out (1–5):</label>
+    <div class="tooltip" id="goout-tooltip">3 - Sometimes</div>
+    <input type="range" name="goout" id="goout" min="1" max="5" step="1" value="3"
+        oninput="showTooltip('goout'); updateSliderTooltip(this, 'goout')"
+        onmousedown="showTooltip('goout')" ontouchstart="showTooltip('goout')"
+        onmouseup="hideTooltip('goout')" ontouchend="hideTooltip('goout')">
+</div>
+
+<div class="slider-wrapper">
+    <label>Daily Alcohol (1–5):</label>
+    <div class="tooltip" id="Dalc-tooltip">1 - No Alcohol</div>
+    <input type="range" name="Dalc" id="Dalc" min="1" max="5" step="1" value="1"
+        oninput="showTooltip('Dalc'); updateSliderTooltip(this, 'Dalc')"
+        onmousedown="showTooltip('Dalc')" ontouchstart="showTooltip('Dalc')"
+        onmouseup="hideTooltip('Dalc')" ontouchend="hideTooltip('Dalc')">
+</div>
+
+<div class="slider-wrapper">
+    <label>Weekend Alcohol (1–5):</label>
+    <div class="tooltip" id="Walc-tooltip">1 - No Alcohol</div>
+    <input type="range" name="Walc" id="Walc" min="1" max="5" step="1" value="1"
+        oninput="showTooltip('Walc'); updateSliderTooltip(this, 'Walc')"
+        onmousedown="showTooltip('Walc')" ontouchstart="showTooltip('Walc')"
+        onmouseup="hideTooltip('Walc')" ontouchend="hideTooltip('Walc')">
+</div>
+
+<div class="slider-wrapper">
+    <label>Current Health Status (1–5):</label>
+    <div class="tooltip" id="health-tooltip">3 - Good</div>
+    <input type="range" name="health" id="health" min="1" max="5" step="1" value="3"
+        oninput="showTooltip('health'); updateSliderTooltip(this, 'health')"
+        onmousedown="showTooltip('health')" ontouchstart="showTooltip('health')"
+        onmouseup="hideTooltip('health')" ontouchend="hideTooltip('health')">
+</div>
+
+            <div><label>Number of school absences:</label><input type="range" name="absences" min="0" max="30"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
+            <div><label>First Internal Grade (1–20):</label><input type="range" name="G1" min="0" max="20"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
+            <div><label>Second Internal Grade (1–20):</label><input type="range" name="G2" min="0" max="20"step="1" oninput="this.nextElementSibling.value=this.value"><output>3</output></div>
+
+         
             <button type="submit">Predict Performance</button>
 
         </form>
     </div>
+    <script>
+function showTooltip(id) {
+    document.getElementById(id + "-tooltip").style.opacity = 1;
+}
+
+function hideTooltip(id) {
+    document.getElementById(id + "-tooltip").style.opacity = 0;
+}
+
+function updateSliderTooltip(slider, id) {
+    const tooltip = document.getElementById(id + "-tooltip");
+    const value = parseInt(slider.value);
+
+    const descriptions = {
+        Dalc: ["1 - No Alcohol", "2 - Slight Alcohol", "3 - Moderate", "4 - High", "5 - Very High"],
+        Walc: ["1 - No Alcohol", "2 - Slight Alcohol", "3 - Moderate", "4 - High", "5 - Very High"],
+        freetime: ["1 - Very Little", "2 - Limited", "3 - Moderate", "4 - Ample", "5 - A Lot"],
+        famrel: ["1 - Very Bad", "2 - Poor", "3 - Average", "4 - Good", "5 - Excellent"],
+        goout: ["1 - Rarely", "2 - Occasionally", "3 - Sometimes", "4 - Often", "5 - Very Frequently"],
+        health: ["1 - Poor", "2 - Fair", "3 - Good", "4 - Very Good", "5 - Excellent"]
+    };
+
+    if (descriptions[id]) {
+        tooltip.textContent = descriptions[id][value - 1];
+    } else {
+        tooltip.textContent = value;
+    }
+
+    const sliderWidth = slider.offsetWidth;
+    const percent = (value - slider.min) / (slider.max - slider.min);
+    tooltip.style.left = (percent * sliderWidth) + "px";
+}
+</script>
+
 </body>
 </html>
 ```

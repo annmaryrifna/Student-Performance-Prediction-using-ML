@@ -42,6 +42,9 @@ def preprocess_input(data):
 def home():
     return render_template('home.html')
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
 @app.route('/predict_form')
 def predict_form():

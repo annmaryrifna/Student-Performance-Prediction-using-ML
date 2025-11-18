@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | MyScorePath</title>
+
+    <style>
+        body { margin: 0; padding: 0; background: linear-gradient( rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7) ), url("{{ url_for('static', filename='images/student_background.jpg') }}") no-repeat center center fixed; background-size: cover; }
+
+        .navbar {
+            background: rgba(3, 32, 54, 0.9); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 15px;   
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        .navbar h1 {
+            font-size: 20px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li a {
+            color: #aee1fb;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            margin-right: 20px;
+        }
+
+        .navbar ul li a:hover {
+            color: #fff;
+        }
+
+        .about-box {
+            width: 75%;
+            margin: 140px auto 40px auto; 
+            background: rgba(255, 255, 255, 0.88);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(4px);
+            color: #003366;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            font-size: 17px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h1>𝕄𝕪𝕊𝕔𝕠𝕣𝕖ℙ𝕒𝕥𝕙</h1>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="{{ url_for('predict_form') }}">Predict</a></li>
+        </ul>
+    </div>
+
+    <div class="about-box">
+
+        <h2>About MyScorePath</h2>
+
+        <p><strong>MyScorePath</strong> is a simple and smart website that helps students understand how they are performing in school.</p>
+
+        <p>Many students study hard but still don’t know how well they might score in their final exams.  
+        MyScorePath gives you an idea of your possible final grade based on your habits, lifestyle, attendance, family support, and study patterns.</p>
+
+        <h3>💡 What does this website do?</h3>
+        <ul>
+            <li>✔ Predicts your final exam score (G3)</li>
+            <li>✔ Tells whether you are likely to Pass or Fail</li>
+            <li>✔ Gives friendly suggestions on how to improve</li>
+            <li>✔ Helps you understand which areas you need to work on</li>
+        </ul>
+
+        <h3>🎯 Why should a student use this?</h3>
+        <p>This website helps you:</p>
+        <ul>
+            <li>✔ Know your standing early</li>
+            <li>✔ Improve before exams come</li>
+            <li>✔ Make better study plans</li>
+            <li>✔ Stay motivated</li>
+        </ul>
+
+        <h3>🧠 How does it work?</h3>
+        <p>You just need to fill a simple form with your study habits, activities, grades, and other details.  
+        The system uses Machine Learning to analyze the information and gives you a predicted result.</p>
+
+        <p style="font-weight: bold; text-align:center; margin-top: 25px;">
+            🌟 “Your success is not an accident — it's a path. Start predicting. Start improving.” 🌟
+        </p>
+
+    </div>
+
+</body>
+</html>
