@@ -34,7 +34,7 @@ def preprocess_input(data):
         if col in data:
             data[col] = map_dict.get(data[col], 0)
 
-    # Convert to numeric array in correct order
+  
     df = pd.DataFrame([data])
     return df
 
@@ -52,11 +52,10 @@ def predict_form():
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    # Get form inputs
+   
     input_data = {key: request.form[key] for key in request.form.keys()}
     df = preprocess_input(input_data)
 
-    # Predict using both models
     g3_pred = reg_model.predict(df)[0]
     pass_fail_pred = clf_model.predict(df)[0]
     pass_fail_text = "Pass" if pass_fail_pred == 1 else "Fail"
