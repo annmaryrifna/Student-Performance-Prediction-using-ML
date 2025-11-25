@@ -37,10 +37,10 @@
         .navbar ul {
             list-style: none;
             display: flex;
-            gap: 20px;
-            /* controls spacing between links */
+            gap: 0px;
             margin: 0;
             padding: 0;
+            margin-right: 30px;
         }
 
         .navbar ul li {
@@ -53,8 +53,8 @@
             font-weight: 500;
             font-size: 16px;
             transition: color 0.3s ease;
-            margin-right: 20px;
-            /* reduced from 100px */
+            margin-right: 18px;
+            gap: 10px
         }
 
 
@@ -64,7 +64,7 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(0, 20, 40, 0.4), rgba(0, 20, 40, 0.4)),
+            background: linear-gradient(rgba(0, 20, 40, 0.55), rgba(0, 20, 40, 0.55)),
                 url("your_image") center/cover no-repeat;
             height: 93vh;
             display: flex;
@@ -73,20 +73,28 @@
             text-align: center;
             flex-direction: column;
             padding: 0 20px;
+            animation: fadeIn 1.2s ease-in-out;
         }
 
-        .hero h2 {
-            font-size: 42px;
+        .hero-title {
+            font-size: 48px;
             margin-bottom: 20px;
             color: #fff;
             font-weight: 700;
+            letter-spacing: 1px;
         }
 
-        .hero p {
-            font-size: 18px;
+        .hero-subtext {
+            font-size: 20px;
             color: #dceefb;
-            margin-bottom: 30px;
-            width: 60%;
+            margin-bottom: 40px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
         }
 
         .hero .btn {
@@ -97,11 +105,41 @@
             border-radius: 6px;
             font-size: 16px;
             cursor: pointer;
-            transition: background 0.3s ease;
+            transition: background 0.3s ease, transform 0.2s ease;
         }
+
+        .hero-actions a {
+            text-decoration: none;
+            color: inherit;
+        }
+
 
         .hero .btn:hover {
             background: #1976D2;
+            transform: translateY(-2px);
+        }
+
+        .hero .btn-outline {
+            background: transparent;
+            border: 2px solid #2196F3;
+            color: #2196F3;
+        }
+
+        .hero .btn-outline:hover {
+            background: #2196F3;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         footer {
@@ -146,9 +184,15 @@
     </div>
 
     <div class="hero">
-        <h2>Predicting Student Success Through AI</h2>
-        <p>Using machine learning to improve educational outcomes and provide personalized learning pathways.</p>
-
+        <h2 class="hero-title">Predicting Student Success Through AI</h2>
+        <p class="hero-subtext">
+            Harness the power of machine learning to enhance educational outcomes and create personalized learning
+            pathways.
+        </p>
+        <div class="hero-actions">
+            <a class="btn" href="{{ url_for('predict_form') }}">Get Started</a>
+            <a class="btn btn-outline" href="{{ url_for('about') }}">Learn More</a>
+        </div>
     </div>
 
     <footer>

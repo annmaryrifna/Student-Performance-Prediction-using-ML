@@ -37,8 +37,6 @@ feature_columns = X.columns.tolist()
 joblib.dump(feature_columns, os.path.join(MODEL_DIR, "feature_columns.pkl"))
 
 
-# Train/Test Splits
-# ============================
 # Classification split
 X_train_clf, X_test_clf, y_train_clf, y_test_clf = train_test_split(
     X, y_clf, test_size=0.2, stratify=y_clf, random_state=42

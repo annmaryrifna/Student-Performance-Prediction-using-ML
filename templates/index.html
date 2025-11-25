@@ -58,7 +58,6 @@
     }
 
     input[type="range"] {
-      -webkit-appearance: none;
       background: #f3f3f3;
       height: 6px;
       border-radius: 5px;
@@ -141,13 +140,14 @@
             letter-spacing: 0.5px;
         }
 
-        .navbar ul {
-    list-style: none;
-    display: flex;
-    gap: 20px; 
-    margin: 0;
-    padding: 0;
-}
+     .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 0px;
+            margin: 0;
+            padding: 0;
+            margin-right: 30px;
+        }
 
         .navbar ul li {
             display: inline;
@@ -193,6 +193,7 @@
         <h1>𝕄𝕪𝕊𝕔𝕠𝕣𝕖ℙ𝕒𝕥𝕙 <span style="font-size:12px; opacity:0.7;">| Learn • Predict • Improve</span></h1>
         <ul>
             <li><a href="/">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
         </ul>
     </div>
     <div class="container">
@@ -209,12 +210,12 @@
             </div>
 
             <div>
-                <label>Age:</label>
+                <label>Student Age:</label>
                 <input type="number" name="age" min="15" max="22" required>
             </div>
 
             <div>
-                <label>Address:</label>
+                <label>Your Home Location:</label>
                 <select name="address" required>
                     <option value="" disabled selected>--Select--</option>
                     <option value="U">Urban</option>
@@ -224,7 +225,7 @@
 
     
             <div>
-                <label>Family Size:</label>
+                <label>Family Size at Home:</label>
                 <select name="famsize" required>
                     <option value="" disabled selected>--Select--</option>
                     <option value="GT3">Greater than 3</option>
@@ -245,16 +246,30 @@
             
             <div>
                 <label>Mother’s Education (0–4):</label>
-                <input type="number" name="Medu" min="0" max="4" required>
+                <select name="Medu" required>
+                    <option value="" disabled>--Select--</option>
+                    <option value="0" selected>None</option>
+                    <option value="1">Primary Education</option>
+                    <option value="2">5th to 9th Grade</option>
+                    <option value="3">Secondary Education</option>
+                    <option value="4">Higher Education</option>
+                </select>
             </div>
             <div>
                 <label>Father’s Education (0–4):</label>
-                <input type="number" name="Fedu" min="0" max="4" required>
+                <select name="Fedu" required>
+                    <option value="" disabled>--Select--</option>
+                    <option value="0" selected>None</option>
+                    <option value="1">Primary Education</option>
+                    <option value="2">5th to 9th Grade</option>
+                    <option value="3">Secondary Education</option>
+                    <option value="4">Higher Education</option>
+                </select>
             </div>
 
         
             <div>
-                <label>Mother’s Job:</label>
+                <label>Mother’s Occupation:</label>
                 <select name="Mjob">
                     <option value="" disabled selected>--Select--</option>
                     <option value="teacher">Teacher</option>
@@ -266,7 +281,7 @@
             </div>
 
             <div>
-                <label>Father’s Job:</label>
+                <label>Father’s Occupation:</label>
                 <select name="Fjob">
                     <option value="" disabled selected>--Select--</option>
                     <option value="teacher">Teacher</option>
@@ -279,7 +294,7 @@
 
         
             <div>
-                <label>Reason for choosing school:</label>
+                <label>Why Did You Choose This School/College?:</label>
                 <select name="reason">
                     <option value="" disabled selected>--Select--</option>
                     <option value="home">Home</option>
@@ -291,7 +306,7 @@
 
         
             <div>
-                <label>Guardian:</label>
+                <label>Primary Guardian:</label>
                 <select name="guardian">
                     <option value="" disabled selected>--Select--</option>
                     <option value="mother">Mother</option>
@@ -302,7 +317,7 @@
 
 
            <div>
-    <label>Travel Time (Home → School):</label>
+    <label>One-Way Travel Time to School::</label>
     <select name="traveltime" required>
         <option value="" disabled selected>-- Select Travel Time --</option>
         <option value="1">Less than 15 minutes</option>
@@ -313,7 +328,7 @@
 </div>
 
            <div>
-    <label>Weekly Study Time:</label>
+    <label>Weekly Study Hours:</label>
     <select name="studytime" required>
         <option value="" disabled selected>-- Select Study Time --</option>
         <option value="1">Less than 2 hours</option>
@@ -324,21 +339,21 @@
 </div>
 
             <div>
-                <label>Failures (0–4):</label>
+                <label>Number of Previous Failures(0–4):</label>
                 <input type="number" name="failures" min="0" max="4" required>
             </div>
 
             
             {% for field, label in {
-    'schoolsup': 'Extra educational support',
-    'famsup': 'Family educational support',
-    'paid': 'Extra paid classes',
-    'activities': 'Extra-curricular activities',
-    'nursery': 'Attended nursery school',
-    'higher': 'Wants to take higher education',
-    'internet': 'Internet access at home',
-    'romantic': 'Romantic relationship'
-}.items() %}
+            'schoolsup': 'Educational Support like Schoolships,',
+            'famsup': 'Family Educational Support',
+            'paid': 'Extra Paid Tuition / Coaching',
+            'activities': 'Extra-Curricular Activities',
+            'nursery': 'Attended Nursery School',
+            'higher': 'Aspiration for Higher Education',
+            'internet': 'Internet Access at Home',
+            'romantic': 'Currently in a Romantic Relationship'
+            }.items() %}
             <div>
                 <label>{{ label }}:</label>
                 <select name="{{ field }}">
@@ -351,7 +366,7 @@
 
             
             <div class="slider-wrapper">
-    <label>Quality of Family Relationships (1–5):</label>
+    <label>Rate Your Family Relationship Quality(1–5):</label>
     <div class="tooltip" id="famrel-tooltip">3 - Average</div>
     <input type="range" name="famrel" id="famrel" min="1" max="5" step="1" value="3"
         oninput="showTooltip('famrel'); updateSliderTooltip(this, 'famrel')"
@@ -369,7 +384,7 @@
 </div>
 
 <div class="slider-wrapper">
-    <label>Going Out (1–5):</label>
+    <label>How Often Do You Go Out with Friends?(1–5):</label>
     <div class="tooltip" id="goout-tooltip">3 - Sometimes</div>
     <input type="range" name="goout" id="goout" min="1" max="5" step="1" value="3"
         oninput="showTooltip('goout'); updateSliderTooltip(this, 'goout')"
@@ -378,7 +393,7 @@
 </div>
 
 <div class="slider-wrapper">
-    <label>Daily Alcohol (1–5):</label>
+    <label>Weekday Alcohol Consumption (1–5):</label>
     <div class="tooltip" id="Dalc-tooltip">1 - No Alcohol</div>
     <input type="range" name="Dalc" id="Dalc" min="1" max="5" step="1" value="1"
         oninput="showTooltip('Dalc'); updateSliderTooltip(this, 'Dalc')"
@@ -387,7 +402,7 @@
 </div>
 
 <div class="slider-wrapper">
-    <label>Weekend Alcohol (1–5):</label>
+    <label>Weekend Alcohol Consumption(1–5):</label>
     <div class="tooltip" id="Walc-tooltip">1 - No Alcohol</div>
     <input type="range" name="Walc" id="Walc" min="1" max="5" step="1" value="1"
         oninput="showTooltip('Walc'); updateSliderTooltip(this, 'Walc')"
@@ -396,7 +411,7 @@
 </div>
 
 <div class="slider-wrapper">
-    <label>Current Health Status (1–5):</label>
+    <label>Overall Health Status (1–5):</label>
     <div class="tooltip" id="health-tooltip">3 - Good</div>
     <input type="range" name="health" id="health" min="1" max="5" step="1" value="3"
         oninput="showTooltip('health'); updateSliderTooltip(this, 'health')"
